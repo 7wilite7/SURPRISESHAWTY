@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060509">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A private screening. A story about us.">
+<title>The Cinema of Us</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060509'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23d4b57a' stroke-width='3'/%3E%3Ccircle cx='32' cy='21' r='4' fill='%23d4b57a'/%3E%3Ccircle cx='32' cy='43' r='4' fill='%23d4b57a'/%3E%3Ccircle cx='21' cy='32' r='4' fill='%23d4b57a'/%3E%3Ccircle cx='43' cy='32' r='4' fill='%23d4b57a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cinema.css">
+</head>
+<body data-scene="loading">
+
+<!-- LOADER -->
+<div id="loader" class="loader" role="status" aria-live="polite">
+  <svg class="reel" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="50" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="50" cy="76" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="24" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="76" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+  <p class="loader-text">Threading the projector</p>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <p class="loader-pct" id="loaderPct">0%</p>
+</div>
+
+<!-- GLOBAL SOUND CONTROL -->
+<div class="sound-dock" id="soundDock">
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound">
+    <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+    <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+  <input class="vol" id="globalVol" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+</div>
+
+<main id="app">
+
+  <!-- SCENE 1 — THE PREMIERE -->
+  <section id="scene-premiere" class="scene" aria-label="The premiere">
+    <div class="prem-glow"></div>
+    <div class="beams" aria-hidden="true"><span class="beam b1"></span><span class="beam b2"></span></div>
+    <canvas class="dust" id="premDust" aria-hidden="true"></canvas>
+    <div class="prem-inner">
+      <p class="eyebrow rv" style="--d:.2s" id="premEyebrow"></p>
+      <h1 class="prem-title" id="premTitle"></h1>
+      <div class="rule rv-rule" style="--d:1.6s"></div>
+      <p class="prem-sub rv" style="--d:1.9s" id="premSub"></p>
+      <div class="prem-guest rv" style="--d:2.3s">
+        <span class="prem-excl" id="premExcl"></span>
+        <span class="prem-name" id="premName"></span>
+      </div>
+      <form class="prem-form rv" style="--d:2.9s" id="premForm" autocomplete="off" novalidate>
+        <div class="pass" id="passWrap" hidden>
+          <label for="passInput" id="passPrompt"></label>
+          <input id="passInput" type="text" inputmode="text" spellcheck="false" autocapitalize="off">
+          <p class="pass-hint" id="passHint"></p>
+          <p class="pass-err" id="passErr" aria-live="assertive"></p>
+        </div>
+        <button class="btn-gold" type="submit" id="enterBtn"><span></span></button>
+      </form>
+      <p class="prem-note rv" style="--d:3.4s" id="premNote"></p>
+    </div>
+  </section>
+
+  <!-- SCENE 2 — THE TICKET -->
+  <section id="scene-ticket" class="scene" aria-label="Your ticket">
+    <div class="ticket-wrap">
+      <p class="eyebrow rv" style="--d:.2s">Your invitation</p>
+      <div class="ticket-float">
+        <article class="ticket" id="ticket" aria-label="Cinema ticket">
+          <div class="t-main">
+            <div class="t-foil" aria-hidden="true"></div>
+            <header class="t-head">
+              <span class="t-brand" id="tkBrand"></span>
+              <span class="t-admit" id="tkAdmit"></span>
+            </header>
+            <div class="t-film">
+              <span class="t-presents" id="tkPresents"></span>
+              <h2 class="t-title" id="tkFilm"></h2>
+            </div>
+            <div class="t-guest">
+              <span class="t-k" id="tkGuestLabel"></span>
+              <span class="t-name" id="tkGuest"></span>
+            </div>
+            <dl class="t-grid">
+              <div><dt class="t-k">Date</dt><dd class="t-v" id="tkDate"></dd></div>
+              <div><dt class="t-k">Time</dt><dd class="t-v" id="tkTime"></dd></div>
+              <div><dt class="t-k">Screen</dt><dd class="t-v" id="tkScreen"></dd></div>
+              <div class="t-wide"><dt class="t-k">Location</dt><dd class="t-v" id="tkLocation"></dd></div>
+            </dl>
+            <p class="t-message" id="tkMessage"></p>
+            <p class="t-cert" id="tkCert"></p>
+          </div>
+          <div class="t-stub">
+            <span class="stub-brand" id="tkStubAdmit"></span>
+            <span class="stub-name" id="tkStubName"></span>
+            <div class="stub-seat">
+              <div><span>Row</span><b id="tkRow"></b></div>
+              <div><span>Seat</span><b id="tkSeat"></b></div>
+            </div>
+            <svg class="barcode" id="tkBarcode" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <span class="stub-no" id="tkNo"></span>
+          </div>
+        </article>
+      </div>
+      <button class="btn-gold rv" style="--d:1.9s" type="button" id="claimBtn"><span></span></button>
+    </div>
+  </section>
+
+  <!-- SCENE 3 — THE CINEMA ROOM -->
+  <section id="scene-room" class="scene" aria-label="The cinema">
+    <div class="room" id="room">
+      <div class="room-wall"></div>
+      <span class="sconce l" aria-hidden="true"></span><span class="sconce r" aria-hidden="true"></span>
+      <div class="beam-proj" aria-hidden="true"></div>
+      <canvas class="dust" id="roomDust" aria-hidden="true"></canvas>
+      <div class="screen-col">
+        <div class="screen-frame">
+          <div class="screen" id="screen">
+            <div class="sc sc-wait"><p id="rmWaiting"></p></div>
+            <div class="sc sc-feature">
+              <p class="sc-eyebrow" id="rmEyebrow"></p>
+              <h2 class="sc-title" id="rmTitle"></h2>
+              <div class="sc-rule"></div>
+              <p class="sc-desc" id="rmDesc"></p>
+            </div>
+            <div class="sc sc-count" aria-live="off">
+              <svg class="leader" viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="96" class="ld-ring"/>
+                <circle cx="100" cy="100" r="80" class="ld-ring thin"/>
+                <circle cx="100" cy="100" r="48" class="ld-sweep" id="leaderSweep" transform="rotate(-90 100 100)"/>
+                <text x="100" y="100" class="ld-num" id="leaderNum" dominant-baseline="central" text-anchor="middle">5</text>
+              </svg>
+              <span class="ld-h"></span><span class="ld-v"></span>
+            </div>
+            <div class="screen-flash"></div>
+          </div>
+          <div class="valance" aria-hidden="true"></div>
+          <div class="curtain l" aria-hidden="true"></div>
+          <div class="curtain r" aria-hidden="true"></div>
+        </div>
+        <button class="btn-gold play-btn" type="button" id="playBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span></span>
+        </button>
+      </div>
+      <div class="floor-spill" aria-hidden="true"></div>
+      <div class="seats" id="seats" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- SCENE 4 — THE TRAILER -->
+  <section id="scene-trailer" class="scene" aria-label="The film">
+    <div class="stage" id="stage"></div>
+    <div class="letterbox top" aria-hidden="true"></div>
+    <div class="letterbox bottom" aria-hidden="true"></div>
+    <div class="buffering" id="buffering" aria-hidden="true"><span></span><p>Loading the next reel</p></div>
+    <div class="rotate-hint" id="rotateHint" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 12a9 9 0 0 1 4-7.5M21 12a9 9 0 0 1-4 7.5"/></svg>
+      <p>Turn your phone sideways for the full picture</p>
+    </div>
+    <button class="center-play" id="centerPlay" type="button" aria-label="Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+    <div class="t-ui" id="tUi">
+      <div class="t-top">
+        <p class="t-chapter" id="tChapter"></p>
+        <button class="ui-btn ui-text" type="button" id="tExit" aria-label="Leave the film">Leave</button>
+      </div>
+      <div class="t-bottom">
+        <div class="t-progress" id="tProgress" role="slider" aria-label="Film progress" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="t-track"><div class="t-fill" id="tFill"></div></div>
+          <div class="t-marks" id="tMarks"></div>
+        </div>
+        <div class="t-row">
+          <button class="ui-btn" type="button" id="tPrev" aria-label="Previous shot"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6L9 12l9 6z"/></svg></button>
+          <button class="ui-btn" type="button" id="tPlay" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button class="ui-btn" type="button" id="tNext" aria-label="Next shot"><svg viewBox="0 0 24 24"><path d="M18 6v12M6 6l9 6-9 6z"/></svg></button>
+          <span class="t-time" id="tTime">0:00 / 0:00</span>
+          <span class="t-spacer"></span>
+          <button class="ui-btn" type="button" id="tMute" aria-label="Mute"><svg class="ico-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="ico-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+          <input class="vol" id="tVol" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+          <button class="ui-btn" type="button" id="tFs" aria-label="Full screen"><svg class="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-exitfs" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5 — END CREDITS -->
+  <section id="scene-credits" class="scene" aria-label="End credits">
+    <div class="credits-roll" id="creditsRoll"></div>
+    <button class="ui-btn ui-text skip-btn" type="button" id="creditsSkip">Skip</button>
+  </section>
+
+  <!-- SCENE 6 — FINAL SCREEN -->
+  <section id="scene-finale" class="scene" aria-label="Final screen">
+    <div class="fin-photo" id="finPhoto"></div>
+    <div class="fin-shade"></div>
+    <div class="fin-inner">
+      <blockquote class="fin-quote" id="finQuote"></blockquote>
+      <p class="fin-sig" id="finSig"></p>
+      <div class="fin-actions" id="finActions">
+        <button class="btn-gold" type="button" id="finReplay"><span></span></button>
+        <button class="btn-ghost" type="button" id="finRestart"></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="fade" id="fade" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<script src="content/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
