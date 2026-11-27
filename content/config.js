@@ -170,7 +170,7 @@ window.CINEMA_CONFIG = {
      generated score plays instead (set synthFallback: false to disable). */
   audio: {
     lobby:       "media/audio/lobby.mp3",       // scenes 1–3 (optional)
-    soundtrack:  "media/audio/soundtrack.mp3",  // trailer, credits and final screen
+    soundtrack:  "media/audio/soundtrack.m4a",  // trailer, credits and final screen ("Do U Wanna", 0:18-2:51)
     musicVolume: 0.75,
     voiceVolume: 1.0,
     videoVolume: 1.0,

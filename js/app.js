@@ -167,7 +167,14 @@
 
     function current() { for (let i = tracks.length - 1; i >= 0; i--) if (!tracks[i].dying) return tracks[i]; return null; }
     function apply(tr) {
-      const lvl = A.musicVolume * duck * tr.fade;
+      let lvl = A.musicVolume * duck * tr.fade;
+      // soften the loop point: fade out over the last 2.5 s and back in over the first 1.5 s
+      if (tr.el && isFinite(tr.el.duration) && tr.el.duration > 10) {
+        const t = tr.el.currentTime, d = tr.el.duration;
+        lvl *= clamp(Math.min((d - t) / 2.5, tr.looped ? t / 1.5 : 1), 0, 1);
+        if (t < 1 && tr.lastT > d - 3) tr.looped = true;
+        tr.lastT = t;
+      }
       if (tr.el) { tr.el.volume = clamp((muted ? 0 : volume) * lvl, 0, 1); tr.el.muted = muted; }
       if (tr.pad && ctx) tr.pad.out.gain.setTargetAtTime(lvl, ctx.currentTime, 0.05);
     }
