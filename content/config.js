@@ -169,7 +169,8 @@ window.CINEMA_CONFIG = {
      Put your files in media/audio/. If a file is missing, a soft
      generated score plays instead (set synthFallback: false to disable). */
   audio: {
-    lobby:       "media/audio/lobby.mp3",       // scenes 1–3 (optional)
+    lobby:       "media/audio/lobby.m4a",       // scenes 1–3 ("Do U Wanna", 0:00-1:40)
+    lobbyVolume: 0.5,            // opening music is played softer than the film
     soundtrack:  "media/audio/soundtrack.m4a",  // trailer, credits and final screen ("Do U Wanna", 0:18-2:51)
     musicVolume: 0.75,
     voiceVolume: 1.0,
