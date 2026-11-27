@@ -155,7 +155,7 @@ window.CINEMA_CONFIG = {
         shots: [
           { type: "photo", src: "media/photos/04-continued-1.jpg", caption: "Still choosing you, every single day." },
           { type: "photo", src: "media/photos/04-continued-2.jpg", caption: "Places we'll see together." },
-          { type: "photo", src: "media/photos/04-continued-3.jpg", caption: "A home that's ours." },
+          { type: "photo", src: "media/photos/04-continued-3.jpg", caption: "Our shared dream." },
           { type: "card",  lines: ["The best part of our story", "hasn't been written yet."], duration: 5.5 }
         ]
       }
