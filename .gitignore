@@ -1,0 +1,8 @@
+# full-size photo backups made by tools/optimise-photos.ps1 - never upload these
+media/_originals/
+# local helper, not part of the website
+publish.ps1
+Thumbs.db
+desktop.ini
+# staging area for unassigned photos/videos
+media/_incoming/

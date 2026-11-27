@@ -18,8 +18,8 @@ window.CINEMA_CONFIG = {
 
   /* ---------------------------------------------------------------- PEOPLE */
   people: {
-    her: "[Her Name]",
-    me:  "[Your Name]"
+    her: "Joanna",
+    me:  "Dami"
   },
 
   /* ------------------------------------------------------------------ SITE */
@@ -60,13 +60,13 @@ window.CINEMA_CONFIG = {
     guest:     "{her}",
     date:      "",               // leave empty to use the day she opens it, or e.g. "Saturday 14 February 2027"
     time:      "20:00",
-    screen:    "Screen One",
-    location:  "[Screening location — e.g. our living room]",
-    row:       "H",
-    seat:      "14",             // tip: use a number that means something to you both
+    screen:    "Screen 23",
+    location:  "Flat 05",
+    row:       "J",
+    seat:      "23",            // tip: use a number that means something to you both
     ticketNumber: "auto",        // "auto" makes a unique number from your names + date
     certificate: "Certificate: Forever",
-    message:   "[A short personal message for her — one or two sentences]",
+    message:   "I Love You",
     button:    "Claim Your Seat"
   },
 
@@ -104,6 +104,7 @@ window.CINEMA_CONFIG = {
     chapterCardDuration: 5.2,
     crossfade:           1.3,    // seconds between shots
     blackDuration:       1.4,    // fade-to-black between chapters
+    maxVideoDuration:    17,     // longest a clip may play (seconds)
 
     intro: [
       { type: "card", style: "small", lines: ["{me} presents"], duration: 3.8 },
@@ -116,10 +117,10 @@ window.CINEMA_CONFIG = {
         subtitle: "How our story started.",
         voiceover: "",           // e.g. "media/audio/voiceover-1.mp3"
         shots: [
-          { type: "photo", src: "media/photos/01-beginning-1.jpg", caption: "[Where it all began]" },
-          { type: "photo", src: "media/photos/01-beginning-2.jpg", caption: "[Our first photo together]" },
-          { type: "video", src: "media/videos/01-beginning.mp4",   caption: "[An early memory on video]" },
-          { type: "card",  lines: ["[The moment I knew]"] },
+          { type: "photo", src: "media/photos/01-beginning-1.jpg", caption: "Just you and me." },
+          { type: "photo", src: "media/photos/01-beginning-2.jpg", caption: "Flowers for my favourite girl." },
+          { type: "video", src: "media/videos/01-beginning.mp4",   caption: "Moments I'd replay forever." },
+          { type: "card",  lines: ["And somewhere along the way,", "I knew."] },
           { type: "photo", src: "media/photos/01-beginning-3.jpg", caption: "" }
         ]
       },
@@ -128,10 +129,10 @@ window.CINEMA_CONFIG = {
         subtitle: "Our everyday memories, funny moments and experiences.",
         voiceover: "",
         shots: [
-          { type: "pair",  srcs: ["media/photos/02-little-1.jpg", "media/photos/02-little-2.jpg"], caption: "[An everyday moment]" },
-          { type: "photo", src: "media/photos/02-little-3.jpg", caption: "[A moment that still makes us laugh]" },
-          { type: "video", src: "media/videos/02-little.mp4",   caption: "[A funny clip]", sound: true },
-          { type: "photo", src: "media/photos/02-little-4.jpg", caption: "[An experience we shared]" },
+          { type: "pair",  srcs: ["media/photos/02-little-1.jpg", "media/photos/02-little-2.jpg"], caption: "Our own kind of superheroes." },
+          { type: "photo", src: "media/photos/02-little-3.jpg", caption: "That smile. Every single time." },
+          { type: "video", src: "media/videos/02-little.mp4",   caption: "Never a dull moment with you.", sound: true, fit: "contain" },
+          { type: "photo", src: "media/photos/02-little-4.jpg", caption: "Always laughing. Always us." },
           { type: "photo", src: "media/photos/02-little-5.jpg", caption: "" }
         ]
       },
@@ -140,10 +141,9 @@ window.CINEMA_CONFIG = {
         subtitle: "Everything I appreciate about you.",
         voiceover: "",
         shots: [
-          { type: "photo", src: "media/photos/03-favourite-1.jpg", caption: "[Something I adore about you]", focus: "center 30%" },
-          { type: "card",  lines: ["[The way you…]"] },
-          { type: "photo", src: "media/photos/03-favourite-2.jpg", caption: "[Something you do that makes everything better]" },
-          { type: "card",  lines: ["[What I admire most about you]"] },
+          { type: "photo", src: "media/photos/03-favourite-1.jpg", caption: "The smile that changes my whole day.", focus: "center 30%" },
+          { type: "card",  lines: ["The way you light up", "every room you walk into."] },
+          { type: "photo", src: "media/photos/03-favourite-2.jpg", caption: "You make everything better just by being there." },
           { type: "photo", src: "media/photos/03-favourite-3.jpg", caption: "" }
         ]
       },
@@ -152,9 +152,9 @@ window.CINEMA_CONFIG = {
         subtitle: "The future we have yet to experience together.",
         voiceover: "",
         shots: [
-          { type: "photo", src: "media/photos/04-continued-1.jpg", caption: "[Where we are now]" },
-          { type: "card",  lines: ["[A place we will go together]"] },
-          { type: "card",  lines: ["[A dream we share]"] },
+          { type: "photo", src: "media/photos/04-continued-1.jpg", caption: "" },
+          { type: "photo", src: "media/photos/04-continued-2.jpg", caption: "Places we'll see together." },
+          { type: "photo", src: "media/photos/04-continued-3.jpg", caption: "A home that's ours." },
           { type: "card",  lines: ["The best part of our story", "hasn't been written yet."], duration: 5.5 }
         ]
       }
@@ -191,11 +191,9 @@ window.CINEMA_CONFIG = {
       { role: "Starring",            names: ["{her}"] },
       { role: "Also starring",       names: ["{me}"] },
       { line: "Based on a true story" },
-      { role: "Directed by",         names: ["Fate"] },
-      { role: "Written by",          names: ["Two people who found each other"] },
-      { role: "Filmed on location",  names: ["[Places that matter to us]"] },
-      { role: "Original soundtrack", names: ["[Our song — Artist]"] },
-      { role: "Special thanks",      names: ["[The people who were part of our story]"] }
+      { role: "Filmed on location",  names: ["The Jacuzzi"] },
+      { role: "Original soundtrack", names: ["“Do U Wanna” — Donell Jones"] },
+      { role: "Special thanks",      names: ["Bomb Nigeria"] }
     ],
     finalLine: "The story is far from over.",
     stills: []                   // optional small photos that drift past, e.g. ["media/photos/credits-1.jpg"]
@@ -213,7 +211,7 @@ window.CINEMA_CONFIG = {
 
   /* ----------------------------------------------------------- OPTIONS */
   options: {
-    mediaHints: true,            // show file names on placeholders. Set to false before you share it.
+    mediaHints: false,           // show file names on placeholders. Set to false before you share it.
     locale:     "en-GB"          // date format
   }
 };
