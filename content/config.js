@@ -121,7 +121,7 @@ window.CINEMA_CONFIG = {
           { type: "photo", src: "media/photos/01-beginning-2.jpg", caption: "Flowers for my favourite girl." },
           { type: "video", src: "media/videos/01-beginning.mp4",   caption: "Moments I'd replay forever." },
           { type: "card",  lines: ["And somewhere along the way,", "I knew."] },
-          { type: "photo", src: "media/photos/01-beginning-3.jpg", caption: "" }
+          { type: "photo", src: "media/photos/01-beginning-3.jpg", caption: "Catching you mid-laugh is my favourite thing." }
         ]
       },
       {
@@ -133,7 +133,8 @@ window.CINEMA_CONFIG = {
           { type: "photo", src: "media/photos/02-little-3.jpg", caption: "That smile. Every single time." },
           { type: "video", src: "media/videos/02-little.mp4",   caption: "Never a dull moment with you.", sound: true, fit: "contain" },
           { type: "photo", src: "media/photos/02-little-4.jpg", caption: "Always laughing. Always us." },
-          { type: "photo", src: "media/photos/02-little-5.jpg", caption: "" }
+          { type: "photo", src: "media/photos/02-little-6.jpg", caption: "Lost in a maze, still finding each other." },
+          { type: "photo", src: "media/photos/02-little-5.jpg", caption: "Effortlessly you." }
         ]
       },
       {
@@ -144,7 +145,7 @@ window.CINEMA_CONFIG = {
           { type: "photo", src: "media/photos/03-favourite-1.jpg", caption: "The smile that changes my whole day.", focus: "center 30%" },
           { type: "card",  lines: ["The way you light up", "every room you walk into."] },
           { type: "photo", src: "media/photos/03-favourite-2.jpg", caption: "You make everything better just by being there." },
-          { type: "photo", src: "media/photos/03-favourite-3.jpg", caption: "" }
+          { type: "photo", src: "media/photos/03-favourite-3.jpg", caption: "My favourite kind of silly." }
         ]
       },
       {
@@ -152,7 +153,7 @@ window.CINEMA_CONFIG = {
         subtitle: "The future we have yet to experience together.",
         voiceover: "",
         shots: [
-          { type: "photo", src: "media/photos/04-continued-1.jpg", caption: "" },
+          { type: "photo", src: "media/photos/04-continued-1.jpg", caption: "Still choosing you, every single day." },
           { type: "photo", src: "media/photos/04-continued-2.jpg", caption: "Places we'll see together." },
           { type: "photo", src: "media/photos/04-continued-3.jpg", caption: "A home that's ours." },
           { type: "card",  lines: ["The best part of our story", "hasn't been written yet."], duration: 5.5 }
